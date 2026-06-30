@@ -4,7 +4,7 @@ A persistent key-value storage engine in C++20, built from the storage primitive
 
 This project is deliberately C++-main. The hard parts are implemented directly: binary file formats, crash consistency, recovery, compaction, and read/write amplification tradeoffs. There is no external database underneath it.
 
-## What This Project Really Says
+## Highlights
 
 - Durable writes: every mutation is appended to a checksummed write-ahead log before it reaches memory.
 - Ordered in-memory state: the active memtable is a skiplist, so flushes and scans are naturally sorted.
