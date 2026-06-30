@@ -237,8 +237,8 @@ Status SSTable::Build(const std::filesystem::path& file_path, const std::vector<
 
 Status SSTable::Open(const std::filesystem::path& db_path, TableMeta meta,
                      std::shared_ptr<SSTable>* table) {
-  auto opened = std::shared_ptr<SSTable>(
-      new SSTable(db_path / meta.file_name, std::move(meta)));
+  std::filesystem::path file_path = db_path / meta.file_name;
+  auto opened = std::shared_ptr<SSTable>(new SSTable(std::move(file_path), std::move(meta)));
   Status status = opened->Load();
   if (!status.ok()) {
     return status;
