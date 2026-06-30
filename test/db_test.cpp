@@ -11,7 +11,7 @@
 namespace {
 
 std::filesystem::path TestRoot() {
-  return std::filesystem::temp_directory_path() / "lsm_engine_tests";
+  return std::filesystem::current_path() / "lsm_engine_test_data";
 }
 
 std::filesystem::path ResetDir(const std::string& name) {

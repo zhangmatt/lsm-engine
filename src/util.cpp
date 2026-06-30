@@ -137,11 +137,22 @@ Status EnsureDirectory(const std::filesystem::path& path) {
 }
 
 Status ReadFile(const std::filesystem::path& path, std::string* out) {
+  std::error_code ec;
+  if (!std::filesystem::exists(path, ec)) {
+    return Status::NotFound(path.string());
+  }
+  if (ec) {
+    return Status::IOError("stat(" + path.string() + "): " + ec.message());
+  }
+  if (!std::filesystem::is_regular_file(path, ec)) {
+    return Status::IOError(path.string() + " is not a regular file");
+  }
+  if (ec) {
+    return Status::IOError("stat(" + path.string() + "): " + ec.message());
+  }
+
   std::ifstream file(path, std::ios::binary);
   if (!file) {
-    if (!std::filesystem::exists(path)) {
-      return Status::NotFound(path.string());
-    }
     return Status::IOError("open(" + path.string() + ") failed");
   }
   out->assign(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
